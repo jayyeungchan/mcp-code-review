@@ -1,0 +1,6 @@
+{
+  "code": "export class User {\n  public orders: Order[] = [];\n\n  getOrders(): Order[] {\n    return this.orders;\n  }\n}\n\nexport class Address {\n  constructor(public street: string) {}\n\n  setStreet(street: string) {\n    this.street = street;\n  }\n}",
+  "filePath": "src/domain/user.ts",
+  "prompt": "Check DDD and Clean Architecture compliance",
+  "reviewType": "all"
+}

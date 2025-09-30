@@ -1,0 +1,35 @@
+{
+  "name": "mcp-code-review-server",
+  "version": "1.0.0",
+  "description": "MCP Server for code review based on DDD and Clean Architecture principles",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-code-review-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "watch": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "code-review",
+    "ddd",
+    "clean-architecture"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.22.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/js-yaml": "^4.0.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0"
+  }
+}
