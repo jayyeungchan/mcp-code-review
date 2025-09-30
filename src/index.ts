@@ -7,6 +7,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
+  ListResourcesRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
 
 // Domain services
@@ -24,6 +25,7 @@ const server = new Server(
   {
     capabilities: {
       tools: {},
+      resources: {},
     },
   }
 );
@@ -32,6 +34,13 @@ const server = new Server(
 const analyzers = [new DDDAnalyzer(), new CleanArchitectureAnalyzer()];
 const formatter = new MarkdownFormatter();
 const reviewCodeHandler = new ReviewCodeHandler(analyzers, formatter);
+
+// Register resources handler (we don't provide resources, but must handle the request)
+server.setRequestHandler(ListResourcesRequestSchema, async () => {
+  return {
+    resources: [],
+  };
+});
 
 // Register tool: review_code
 server.setRequestHandler(ListToolsRequestSchema, async () => {
