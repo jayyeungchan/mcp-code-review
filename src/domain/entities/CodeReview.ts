@@ -38,6 +38,7 @@ export class CodeReview {
   }
 
   calculateScore(): number {
+    // Note: score of 10 when no issues found may indicate unsupported language
     if (this.results.length === 0) return 10;
 
     const weights = {
@@ -54,5 +55,9 @@ export class CodeReview {
     // Simple scoring: start from 10, subtract penalties
     const score = Math.max(0, 10 - totalPenalty * 0.1);
     return Math.round(score * 10) / 10;
+  }
+
+  hasIssues(): boolean {
+    return this.results.length > 0;
   }
 }

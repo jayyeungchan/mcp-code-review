@@ -35,6 +35,15 @@ export class MarkdownFormatter {
     const high = codeReview.getResultsBySeverity(Severity.HIGH).length;
     const medium = codeReview.getResultsBySeverity(Severity.MEDIUM).length;
 
+    // Detect if file might be unsupported language
+    const fileExt = codeReview.filePath.split('.').pop()?.toLowerCase();
+    const isLikelyUnsupported = !codeReview.hasIssues() && !['ts', 'tsx', 'js', 'jsx', 'mjs', 'cjs'].includes(fileExt || '');
+
+    let languageWarning = '';
+    if (isLikelyUnsupported) {
+      languageWarning = `\n> ⚠️ **Language Support Notice**: This analyzer is optimized for TypeScript/JavaScript. The file extension \`.${fileExt}\` may not be fully supported. A score of 10/10 with no issues might indicate limited pattern detection for this language.\n`;
+    }
+
     return `
 ## 📊 Summary
 
@@ -43,7 +52,7 @@ export class MarkdownFormatter {
 - **Date**: ${new Date().toISOString()}
 - **Overall Score**: ${score}/10
 - **Total Issues**: ${totalIssues} (${critical} Critical, ${high} High, ${medium} Medium)
-
+${languageWarning}
 ---
 `;
   }
@@ -94,7 +103,18 @@ export class MarkdownFormatter {
     }
 
     if (codeReview.getTotalIssues() === 0) {
-      sections.push('✅ **No issues found!** Your code follows DDD and Clean Architecture principles.\n');
+      const fileExt = codeReview.filePath.split('.').pop()?.toLowerCase();
+      const isSupportedLanguage = ['ts', 'tsx', 'js', 'jsx', 'mjs', 'cjs'].includes(fileExt || '');
+
+      if (isSupportedLanguage) {
+        sections.push('✅ **No issues found!** Your code follows DDD and Clean Architecture principles.\n');
+      } else {
+        sections.push(`⚠️ **No issues detected**, but this may be due to limited support for \`.${fileExt}\` files.\n\n`);
+        sections.push('**Current Support**: TypeScript/JavaScript (`.ts`, `.tsx`, `.js`, `.jsx`)\n\n');
+        sections.push('**For other languages**: This analyzer may not detect language-specific patterns. Consider:\n');
+        sections.push('- Using language-specific linters (e.g., `golangci-lint` for Go, `pylint` for Python)\n');
+        sections.push('- Manually reviewing against DDD and Clean Architecture principles\n');
+      }
     }
 
     sections.push('---\n');
